@@ -26,7 +26,7 @@ Using only transaction type, amount and time, I tested seven alternative rules. 
 | --- | --- |
 | Cleaning | Python (AI-assisted; all cleaning decisions my own) |
 | Exploration | Excel (100,000-row random sample plus an all-fraud file) |
-| Analysis | SQL in Google BigQuery (18 queries, see `paysim_queries.sql`) |
+| Analysis | SQL in Google BigQuery (18 queries, see [paysim_queries.sql](paysim_queries.sql)) |
 | Visualization | Tableau Public |
 
 The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with Python and the analysis with SQL. Excel was used on a random sample for exploration.
@@ -97,8 +97,8 @@ Add an overnight review queue for transfers and cash-outs between midnight and 6
 
 | File | What it is |
 | --- | --- |
-| `paysim_queries.sql` | All 18 BigQuery queries used in the analysis |
-| `dashboard.png` | Image of the Tableau dashboard |
+| [paysim_queries.sql](paysim_queries.sql) | All 18 BigQuery queries used in the analysis |
+| [dashboard.png](dashboard.png) | Image of the Tableau dashboard |
 | `README.md` | This write-up |
 
 The raw data (about 494 MB) is not included. Download it from [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1).
