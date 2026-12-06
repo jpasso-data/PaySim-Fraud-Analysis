@@ -26,7 +26,7 @@ Using only transaction type, amount and time, I tested seven alternative rules. 
 | --- | --- |
 | Cleaning | Python (AI-assisted; all cleaning decisions my own) |
 | Exploration | Excel (100,000-row random sample plus an all-fraud file) |
-| Analysis | SQL in Google BigQuery (18 queries, see [paysim_queries.sql](paysim_queries.sql)) |
+| Analysis | SQL in Google BigQuery (17 queries, see [paysim_queries.sql](paysim_queries.sql)) |
 | Visualization | Tableau Public |
 
 The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with Python and the analysis with SQL. Excel was used on a random sample for exploration.
@@ -34,7 +34,7 @@ The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with 
 ## Cleaning decisions
 
 1. **No blanks or duplicate rows** were found.
-2. **Balance columns kept but excluded from the analysis.** On about 90% of normal transfers and cash-outs, the old balance minus the amount does not equal the new balance. No rule or finding depends on these columns.
+2. **Balance columns kept but excluded from the analysis.** On about 90% of normal transfers and cash-outs, the old balance minus the amount does not equal the new balance. No fraud rule uses these columns. The one exception is descriptive: in Finding 1, all 16 flagged transfers left the sender's balance unchanged. That is reported as a clue to how the flag works, not used as a rule.
 3. **16 fraud cash-outs with a $0 amount** were kept and marked with a new `zero_amount_flag` column. They are real fraud records, so removing them would undercount fraud.
 4. **Added `day` and `hour_of_day`** columns from the `step` column to study when fraud happens.
 5. **Added `transaction_id`** (row number in the original file) so any row can be traced back to the raw data.
@@ -97,7 +97,7 @@ Add an overnight review queue for transfers and cash-outs between midnight and 6
 
 | File | What it is |
 | --- | --- |
-| [paysim_queries.sql](paysim_queries.sql) | All 18 BigQuery queries used in the analysis |
+| [paysim_queries.sql](paysim_queries.sql) | All 17 BigQuery queries used in the analysis |
 | [dashboard.png](dashboard.png) | Image of the Tableau dashboard |
 | `README.md` | This write-up |
 
