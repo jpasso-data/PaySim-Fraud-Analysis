@@ -29,7 +29,7 @@ Using only transaction type, amount and time, I tested seven alternative rules. 
 | Analysis | SQL in Google BigQuery (17 queries, see [paysim_queries.sql](paysim_queries.sql)) |
 | Visualization | Tableau Public |
 
-The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with Python and the analysis with SQL. Excel was used on a random sample for exploration.
+The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with Python and the analysis with SQL. Excel was used on a 100,000-row random sample for exploration, and on a file of all 8,213 frauds to cross-check fraud counts against BigQuery.
 
 ## Cleaning decisions
 
