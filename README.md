@@ -40,6 +40,8 @@ The full dataset exceeds Excel's 1,048,576-row limit, so cleaning was done with 
 5. **Added `transaction_id`** (row number in the original file) so any row can be traced back to the raw data.
 6. **Verified** that the cleaned file still has all 6,362,620 rows and all 8,213 frauds.
 
+The cleaning is saved as [paysim_cleaning.py](paysim_cleaning.py), so anyone can rebuild the cleaned table from the raw Kaggle file. It runs 10 checks (row count, fraud count, flagged rows, the 16 $0 fraud cash-outs, the day and hour ranges, and overnight frauds) and writes the output files only if every check passes. All 10 passed when I reran it on Dec 7, 2026.
+
 ## Findings
 
 ### 1. The built-in flag barely worked
@@ -97,11 +99,12 @@ Add an overnight review queue for transfers and cash-outs between midnight and 6
 
 | File | What it is |
 | --- | --- |
+| [paysim_cleaning.py](paysim_cleaning.py) | Python cleaning script (DuckDB): rebuilds the cleaned table and checks it |
 | [paysim_queries.sql](paysim_queries.sql) | All 17 BigQuery queries used in the analysis |
 | [dashboard.png](dashboard.png) | Image of the Tableau dashboard |
 | `README.md` | This write-up |
 
-The raw data (about 494 MB) is not included. Download it from [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1).
+The raw data (about 494 MB) is not included. Download it from [Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1). To rebuild the cleaned files, put the raw CSV next to `paysim_cleaning.py`, run `pip install duckdb`, then `python paysim_cleaning.py`.
 
 ## AI disclosure
 
